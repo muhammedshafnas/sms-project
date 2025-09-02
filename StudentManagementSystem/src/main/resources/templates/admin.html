@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+</head>
+<body style="margin:0; height:100vh; display:flex; justify-content:center; align-items:center; background-image: url('https://yenepoyabangalore.com/wp-content/uploads/2023/03/yb6.jpg'); background-size: contain;">
+
+	
+	<div style="padding-top: 20px;  border: 1px solid #ccc; background-color:rgba(0, 0, 255, 0.1); width: 300px; height: 180px;">
+		
+    <form th:action="@{/admin}" method="post" th:object="${user}" style="align-content: center; padding: 35px; color: yellow;">
+        <label>Username:</label>
+        <input type="email" th:field="*{email}" required/><br/><br/>
+        <label style="padding-right: 3px;">Password:</label>
+        <input type="password" th:field="*{password}" required/><br/><br/>
+        <button type="submit" style="width: 70px; height: 30px; align-items: flex-end; background-color: aqua; ">Login</button>
+    </form>
+	
+    <p th:text="${error}" style="color:red;"></p>
+	</div>
+	
+
+</body>
+</html>

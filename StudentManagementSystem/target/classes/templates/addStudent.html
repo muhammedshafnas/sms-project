@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Details Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 40px;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: auto;
+	  margin-top: 50px;
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      margin-bottom: 15px;
+      align-items: center;
+    }
+
+    .form-group label {
+      width: 150px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #0d6efd;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #084298;
+    }
+	
+	header {
+				       position: fixed;
+				       top: 0;
+				       left: 0;
+				       width: 100%;
+				       height: 60px;
+				       background-color: #2c3e50; /* Blue */
+				       color: white;
+				       display: flex;
+				       align-items: center;
+				       justify-content: space-between;
+				       padding: 0 20px;
+				       z-index: 10000; /* Ensure it's on top */
+				     }
+
+					 
+					 /* Sidebar styles */
+					    .sidebar {
+					    		      width: 250px;
+					    		      background: #2c3e50;;
+					    		      color: white;
+					    		      height: 100vh;
+					    		      position: fixed;
+					    		      left: 0;
+					    		      top: 0;
+					    		      transition: transform 0.3s ease;
+					    		      z-index: 999;
+					 			  list-style: none;
+					    		    }
+
+					    .sidebar a {
+					      color: white;
+					      display: block;
+					      text-decoration: none;
+					      margin: 20px ;
+					 	 
+					 	 
+					      font-size: 18px;
+
+					 	 width: 100%;	
+					 	 	 
+					    }
+
+					    .sidebar a:hover {
+					      text-decoration: underline;
+					    }
+
+					    /* Main content */
+					    .main-content {
+					      margin-left: 220px;
+					      padding: 20px;
+					      width: 100%;
+					    }
+
+						/* Toggle Button (Hamburger) */
+							    .menu-toggle {
+							      display: none;
+							      position: fixed;
+							      top: 15px;
+							      left: 15px;
+							      cursor: pointer;
+							      z-index: 1000;
+								  color: #2c3e50;
+							    }
+								.menu-toggle .bar {
+								     width: 25px;
+								     height: 3px;
+								     background-color: white;
+								     margin: 5px 0;
+									 color: #2c3e50;
+								   }
+
+					    /* Responsive layout */
+					    @media (max-width: 500px) {
+					      .sidebar {
+					        transform: translateX(-100%);
+					      }
+
+					      .sidebar.active {
+					        transform: translateX(0);
+					      }
+
+					      .main-content {
+					        margin-left: 0;
+					      }
+
+					      .menu-toggle {
+					        display: block;
+					      }
+					    }
+	
+						
+						/* Responsive */
+							    @media screen and (max-width: 768px) {
+							      .sidebar {
+							        transform: translateX(-100%);
+							        position: fixed;
+							      }
+
+							      .sidebar.active {
+							        transform: translateX(0);
+							      }
+
+							      .main-content {
+							        margin-left: 0;
+							      }
+
+							      .menu-toggle {
+							        display: block;
+							      }
+							    }
+  </style>
+</head>
+<body>
+	
+	<header>
+	
+		<div class="menu-toggle" onclick="toggleSidebar()">
+					    <div class="bar"></div>
+					    <div class="bar"></div>
+					    <div class="bar"></div>
+					  </div>
+			
+	  </header>
+		
+
+		 <!-- Sidebar -->
+		 <div class="sidebar" style="margin-top: 50px; 	 list-style: none;">
+		     <ul style=" list-style: none;">
+		       
+		       <li><a th:href="@{/admin/resetpassword}">Reset Password</a></li>
+		       <li><a th:href="@{/admin}">Logout</a></li>
+		     </ul>
+			 
+		 </div>
+		 
+		 <script>
+		       function toggleSidebar() {
+		         document.querySelector('.sidebar').classList.toggle('active');
+		       }
+		     </script>
+
+<div class="form-container">
+  <h2>Student Details</h2>
+
+  <form th:action="@{/admin/addstudent}" th:object="${user}" method="post">
+
+    <div class="form-group">
+      <label for="course">Course</label>
+      <select id="course" th:field="*{course}" required>
+        <option value="" disabled selected>-- Select Course --</option>
+        <option value="BCA">BCA</option>
+        <option value="BSC">BSC</option>
+        <option value="BBA">BBA</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" th:field="*{fullname}" required />
+    </div>
+
+    <div class="form-group">
+      <label for="registernumber">Register Number</label>
+      <input type="text" id="regno" th:field="*{registernumber}" required />
+    </div>
+
+    <div class="form-group">
+      <label for="father">Father's Name</label>
+      <input type="text" id="father" th:field="*{fathersname}" required />
+    </div>
+
+    <div class="form-group">
+      <label for="department">Department</label>
+      <select id="department" th:field="*{department}" required>
+        <option value="">-- Select Department --</option>
+        <option value="Arts">Arts</option>
+        <option value="Commerce">Commerce</option>
+        <option value="Computer Science">Computer Science</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="gender">Gender</label>
+      <select id="gender" th:field="*{gender}" required>
+        <option value="">-- Select Gender --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <button type="submit" style="background-color:  #2c3e50;">Submit</button>
+
+  </form>
+  
+  <p th:text="${error1}" style="color:rgb(0, 83, 7);"></p>
+
+</div>
+
+</body>
+</html>

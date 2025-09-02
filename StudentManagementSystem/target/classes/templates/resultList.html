@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .table-container {
+      width: 90%;
+      max-width: 900px;
+      margin: 0 auto;
+      overflow-x: auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+	  margin: auto;
+	  margin-top: 50px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #2c3e50;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+		margin: auto;
+		margin-top: 15px;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+        background-color: white;
+      }
+
+      td {
+        position: relative;
+        padding-left: 50%;
+        text-align: left;
+        border: none;
+        border-bottom: 1px solid #eee;
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        font-weight: bold;
+        color: #555;
+      }
+    }
+	
+	header {
+					       position: fixed;
+					       top: 0;
+					       left: 0;
+					       width: 100%;
+					       height: 60px;
+					       background-color: #2c3e50; /* Blue */
+					       color: white;
+					       display: flex;
+					       align-items: center;
+					       justify-content: space-between;
+					       padding: 0 20px;
+					       z-index: 10000; /* Ensure it's on top */
+					     }
+
+						 
+						 /* Sidebar styles */
+						    .sidebar {
+						    		      width: 250px;
+						    		      background: #2c3e50;;
+						    		      color: white;
+						    		      height: 100vh;
+						    		      position: fixed;
+						    		      left: 0;
+						    		      top: 0;
+						    		      transition: transform 0.3s ease;
+						    		      z-index: 999;
+						 			  list-style: none;
+						    		    }
+
+						    .sidebar a {
+						      color: white;
+						      display: block;
+						      text-decoration: none;
+						      margin: 20px ;
+						 	 
+						 	 
+						      font-size: 18px;
+
+						 	 width: 100%;	
+						 	 	 
+						    }
+
+						    .sidebar a:hover {
+						      text-decoration: underline;
+						    }
+
+						    /* Main content */
+						    .main-content {
+						      margin-left: 220px;
+						      padding: 20px;
+						      width: 100%;
+						    }
+
+							/* Toggle Button (Hamburger) */
+								    .menu-toggle {
+								      display: none;
+								      position: fixed;
+								      top: 15px;
+								      left: 15px;
+								      cursor: pointer;
+								      z-index: 1000;
+									  color: #2c3e50;
+								    }
+									.menu-toggle .bar {
+									     width: 25px;
+									     height: 3px;
+									     background-color: white;
+									     margin: 5px 0;
+										 color: #2c3e50;
+									   }
+
+						    /* Responsive layout */
+						    @media (max-width: 500px) {
+						      .sidebar {
+						        transform: translateX(-100%);
+						      }
+
+						      .sidebar.active {
+						        transform: translateX(0);
+						      }
+
+						      .main-content {
+						        margin-left: 0;
+						      }
+
+						      .menu-toggle {
+						        display: block;
+						      }
+						    }
+		
+							
+							/* Responsive */
+								    @media screen and (max-width: 768px) {
+								      .sidebar {
+								        transform: translateX(-100%);
+								        position: fixed;
+								      }
+
+								      .sidebar.active {
+								        transform: translateX(0);
+								      }
+
+								      .main-content {
+								        margin-left: 0;
+								      }
+
+								      .menu-toggle {
+								        display: block;
+								      }
+								    }
+	
+	
+  </style>
+</head>
+<body>
+
+	<header>
+		
+			<div class="menu-toggle" onclick="toggleSidebar()">
+						    <div class="bar"></div>
+						    <div class="bar"></div>
+						    <div class="bar"></div>
+						  </div>
+				
+		  </header>
+
+	<!-- Sidebar -->
+		 <div class="sidebar" style="margin-top: 50px; 	 list-style: none;">
+		     <ul style=" list-style: none;">
+		       
+		       <li><a th:href="@{/admin/resetpassword}">Reset Password</a></li>
+		       <li><a th:href="@{/admin}">Logout</a></li>
+		     </ul>
+			 
+		 </div>
+		 
+		 <script>
+		       function toggleSidebar() {
+		         document.querySelector('.sidebar').classList.toggle('active');
+		       }
+		     </script>
+	
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Register No</th>
+        <th>Aws</th>
+        <th>Azws</th>
+        <th>was</th>
+        <th>Pv</th>
+		<th>Aws Lab</th>
+
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="student : ${list}">
+        <td data-label="Register No" th:text="${student.registernumber}"></td>
+        <td data-label="aws" th:text="${student.aws}"></td>
+        <td data-label="azws" th:text="${student.azws}"></td>
+        <td data-label="was" th:text="${student.was}"></td>
+        <td data-label="pv" th:text="${student.pv}"></td>
+		<td data-label="awslab" th:text="${student.awslab}"></td>
+
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Action Buttons</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      margin: 0;
+    }
+	
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+	  margin-top: 100px;
+	  margin-left: 250px;
+    }
+	
+	
+	
+	
+    .square-button {
+      width: 130px;
+      height: 130px;
+      background-color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      color: #000000;
+      font-size: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: box-shadow 0.3s ease;
+    }
+	
+
+    .square-button:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .square-button {
+        width: 110px;
+        height: 110px;
+        font-size: 28px;
+      }
+    }
+	
+	* {
+	     box-sizing: border-box;
+	     margin: 0;
+	     padding: 0;
+	   }
+
+	   body {
+	     font-family: Arial, sans-serif;
+	     display: flex;
+	   }
+
+	   /* Sidebar styles */
+	   .sidebar {
+	   		      width: 250px;
+	   		      background: #2c3e50;;
+	   		      color: white;
+	   		      height: 100vh;
+	   		      position: fixed;
+	   		      left: 0;
+	   		      top: 0;
+	   		      transition: transform 0.3s ease;
+	   		      z-index: 999;
+				  list-style: none;
+	   		    }
+
+	   .sidebar a {
+	     color: white;
+	     display: block;
+	     text-decoration: none;
+	     margin: 20px ;
+		 
+		 
+	     font-size: 18px;
+	
+		 width: 100%;	
+		 	 
+	   }
+
+	   .sidebar a:hover {
+	     text-decoration: underline;
+	   }
+
+	   /* Main content */
+	   .main-content {
+	     margin-left: 220px;
+	     padding: 20px;
+	     width: 100%;
+	   }
+
+	   /* Mobile menu button */
+	   .menu-toggle {
+	     display: none;
+	     background: none;
+	     border: none;
+	     color: #2c3e50;
+	     font-size: 28px;
+	     position: absolute;
+	     top: 15px;
+	     left: 15px;
+	     z-index: 999;
+	   }
+
+	   /* Responsive layout */
+	   @media (max-width: 500px) {
+	     .sidebar {
+	       transform: translateX(-100%);
+	     }
+
+	     .sidebar.active {
+	       transform: translateX(0);
+	     }
+
+	     .main-content {
+	       margin-left: 0;
+	     }
+
+	     .menu-toggle {
+	       display: block;
+	     }
+	   }
+	   
+	   @media (max-width: 768px) {
+	   	.button-row {
+	   	    display: flex;
+	   	    flex-wrap: wrap;
+	   	    gap: 20px;
+	   	    justify-content: center;
+	   	  margin-top: 100px;
+	   	  margin-left: 200px;
+	   	  }
+	   	}
+		
+		header {
+				       position: fixed;
+				       top: 0;
+				       left: 0;
+				       width: 100%;
+				       height: 60px;
+				       background-color: #2c3e50; /* Blue */
+				       color: white;
+				       display: flex;
+				       align-items: center;
+				       justify-content: space-between;
+				       padding: 0 20px;
+				       z-index: 10000; /* Ensure it's on top */
+				     }
+	
+	 
+	
+  </style>
+  
+  <script>
+     function toggleSidebar() {
+       document.getElementById("sidebar").classList.toggle("active");
+     }
+   </script>
+  
+</head>
+<body>
+	<header>  </header>
+	
+
+	 <!-- Sidebar -->
+	 <div class="sidebar" style="margin-top: 50px; 	 list-style: none;">
+	     <ul style=" list-style: none;">
+	       
+	       <li><a th:href="@{/admin/resetpassword}">Reset Password</a></li>
+	       <li><a th:href="@{/admin}">Logout</a></li>
+	     </ul>
+		 
+	 </div>
+
+	 <!-- Main Content -->
+	 
+
+	
+
+	 <div class="button-row">
+		<a th:href="@{/admin/addstudent}" style="list-style: none;">
+	   <button class="square-button" title="Add Student" >
+	     <i class="fas fa-user-plus" style="color: #2c3e50 ;"></i>
+	   </button>
+	   </a>
+		
+	   <a th:href="@{/admin/addresult}">
+	   <button class="square-button" title="Student Results">
+	     <i class="fas fa-user-graduate" style="color: #2c3e50 ;"></i>
+	   </button>
+	   </a>
+
+	   <a th:href="@{/admin/resultlist}" >
+	   <button class="square-button" title="Edit">
+	     <i class="fas fa-pencil-alt" style="color: #2c3e50 ;"></i>
+	   </button>
+		 <a th:href="@{/admin/studentslist}" style="list-style: none;">
+	   <button class="square-button" title="View List">
+	     <i class="fas fa-list"></i>
+	   </button>
+	     </a>
+	 </div>
+
+</body>
+</html>
